@@ -4,7 +4,11 @@
 
 [![Fork quality gate](https://sonarcloud.io/api/project_badges/measure?project=ryanduguid_marketplace&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=ryanduguid_marketplace)
 
-One Claude Code plugin: **openaccountants**. It connects Claude Code to the OpenAccountants server, which holds tax and accounting skills for 190+ jurisdictions. Each skill sets out the method for a tax task, names the official source for its figures, and says whether a licensed accountant has approved it.
+Ask Claude about accounting treatment, income and business tax, VAT and sales tax, payroll, filing dates and bank imports. The plugin can select a workflow from the question.
+
+[Download for Claude](https://github.com/openaccountants/marketplace/releases/latest) · [Installation and privacy](plugins/openaccountants)
+
+## Claude Code
 
 ```bash
 claude plugin marketplace add openaccountants/marketplace
