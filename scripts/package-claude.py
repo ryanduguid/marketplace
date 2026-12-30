@@ -36,8 +36,18 @@ def package(out, workflows_only):
         run(["claude", "plugin", "validate", d, "--profile", "directory", "--strict"], check=True)
 
 
+def resolve_dest(arg, base=None):
+    root = Path.cwd().resolve() if base is None else Path(base).resolve()
+    dest = (root / arg).resolve()
+    if not dest.is_relative_to(root):
+        raise ValueError(f"Destination {arg!r} escapes {root}")
+    return dest
+
+
 if __name__ == "__main__":
-    dest = Path(sys.argv[1])
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: package-claude.py <dest>")
+    dest = resolve_dest(sys.argv[1])
     dest.mkdir(parents=True, exist_ok=True)
     package(dest / "openaccountants-claude.zip", False)
     package(dest / "openaccountants-workflows.zip", True)
